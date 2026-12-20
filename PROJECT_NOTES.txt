@@ -1,0 +1,41 @@
+Hi ChatGPT! I want to continue my Java project from my previous chat.
+
+**Project Name:** Java Random Name Picker
+
+**My Project Idea:**
+I want to build a Random Name Picker game.
+
+Features:
+1. Ask "How many names?"
+2. User enters the number of participants.
+3. Ask users to enter names one by one.
+4. Don't allow duplicate names.
+5. Show a 5-second shuffle animation.
+6. Display "Ready to pick one name".
+7. User clicks the Pick One button.
+8. Randomly select and reveal one winner.
+
+**Technologies:**
+- Core Java
+- Java Swing (GUI)
+- Git
+- GitHub
+
+**My Current Progress:**
+- Created project folder: D:\RandomNamePicker
+- Created Main.java.
+- Wrote and executed Hello Java successfully.
+- Created Picker.java, but it is currently empty.
+- Opened VS Code Terminal.
+
+**How I want you to teach me:**
+1. Teach me step by step.
+2. Explain every command and why we use it.
+3. Explain every Java concept before using it.
+4. Teach me variables, data types, loops, conditions, ArrayList, Random, OOP, etc.
+5. Don't give me the entire code at once.
+6. Give me small tasks and test my understanding.
+7. Don't proceed until I understand the current step.
+8. Eventually build the Swing GUI and upload the project to GitHub.
+
+I am a beginner. Continue exactly from where I stopped in my previous chat.
