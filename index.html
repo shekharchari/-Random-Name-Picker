@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Random Name Picker</title>
 
     <style>
+
         body {
             font-family: Arial, sans-serif;
             background: linear-gradient(135deg, #667eea, #764ba2);
@@ -23,13 +26,19 @@
             padding: 30px;
             border-radius: 20px;
             width: 100%;
-            max-width: 420px;
+            max-width: 450px;
             text-align: center;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             box-sizing: border-box;
         }
 
-        h1 { color: #5b4bdb; }
+        h1 {
+            color: #5b4bdb;
+        }
+
+        h3 {
+            color: #444;
+        }
 
         input {
             width: 90%;
@@ -48,9 +57,12 @@
             background: #6655dd;
             color: white;
             cursor: pointer;
+            font-size: 14px;
         }
 
-        button:hover { background: #4835b5; }
+        button:hover {
+            background: #4835b5;
+        }
 
         ul {
             padding: 0;
@@ -71,8 +83,32 @@
             margin-top: 20px;
         }
 
-        #nameFields { margin-top: 12px; }
+        #nameFields {
+            margin-top: 12px;
+        }
+
+        #history {
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        #history h3 {
+            text-align: center;
+        }
+
+        #historyList li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .round {
+            font-weight: bold;
+            color: #5b4bdb;
+        }
+
     </style>
+
 </head>
 
 <body>
@@ -80,40 +116,86 @@
 <div class="container">
 
     <h1>🎯 Random Name Picker</h1>
+
     <p>Enter participants and pick a lucky winner!</p>
 
+
+    <!-- Participant Count -->
+
     <div id="setup">
+
         <label>How many names do you want to enter?</label>
-        <input type="number" id="count" min="1" max="100"
-               placeholder="Enter number of participants">
+
+        <input
+            type="number"
+            id="count"
+            min="1"
+            max="100"
+            placeholder="Enter number of participants"
+        >
 
         <button onclick="createFields()">Continue</button>
+
     </div>
+
+
+    <!-- Dynamic Name Fields -->
 
     <div id="nameFields"></div>
 
+
+    <!-- Participants Section -->
+
     <div id="participants" style="display:none;">
+
         <h3>All Participants</h3>
+
         <ul id="nameList"></ul>
 
-        <button onclick="pickWinner()">🏆 Pick Winner</button>
+        <button onclick="pickWinner()">🎲 Pick Winner</button>
+
         <button onclick="resetNames()">Reset</button>
+
     </div>
+
+
+    <!-- Current Winner -->
 
     <div id="winner"></div>
 
+
+    <!-- Winner History -->
+
+    <div id="history" style="display:none;">
+
+        <h3>🏆 Winner History</h3>
+
+        <ul id="historyList"></ul>
+
+    </div>
+
 </div>
+
 
 <script>
 
+    // Store participant names
     let names = [];
+
+    // Store previous winners
+    let winnerHistory = [];
+
+
+    // Create input fields
 
     function createFields() {
 
         let count = Number(document.getElementById("count").value);
 
         if (!Number.isInteger(count) || count < 1 || count > 100) {
+
             alert("Please enter a number between 1 and 100.");
+
             return;
         }
 
@@ -122,13 +204,19 @@
         fields.innerHTML = "<h3>Enter Participant Names</h3>";
 
         for (let i = 1; i <= count; i++) {
+
             fields.innerHTML +=
                 `<input type="text" id="name${i}" placeholder="Enter name ${i}">`;
+
         }
 
         fields.innerHTML +=
             '<br><button onclick="submitNames()">Submit Names</button>';
+
     }
+
+
+    // Submit participant names
 
     function submitNames() {
 
@@ -141,24 +229,35 @@
             let name = document.getElementById("name" + i).value.trim();
 
             if (name === "") {
+
                 alert("Please enter name " + i);
+
                 return;
             }
 
             if (names.some(n => n.toLowerCase() === name.toLowerCase())) {
+
                 alert("Duplicate name: " + name);
+
                 return;
             }
 
             names.push(name);
+
         }
 
         displayNames();
 
         document.getElementById("nameFields").style.display = "none";
+
         document.getElementById("setup").style.display = "none";
+
         document.getElementById("participants").style.display = "block";
+
     }
+
+
+    // Display all participants
 
     function displayNames() {
 
@@ -167,11 +266,19 @@
         list.innerHTML = "";
 
         names.forEach(name => {
+
             let li = document.createElement("li");
+
             li.textContent = name;
+
             list.appendChild(li);
+
         });
+
     }
+
+
+    // Pick random winner
 
     function pickWinner() {
 
@@ -179,24 +286,87 @@
 
         let randomIndex = Math.floor(Math.random() * names.length);
 
+        let winner = names[randomIndex];
+
         document.getElementById("winner").textContent =
-            "🎉 Congratulations " + names[randomIndex] + "! 🎉";
+            "🎉 Congratulations " + winner + "! 🎉";
+
+        // Save winner in history
+
+        winnerHistory.push(winner);
+
+        // Display updated history
+
+        displayHistory();
+
     }
 
-   function resetNames() {
 
-    names = [];
+    // Display winner history
 
-    document.getElementById("count").value = "";
-    document.getElementById("nameFields").innerHTML = "";
-    document.getElementById("nameFields").style.display = "block";
+    function displayHistory() {
 
-    document.getElementById("setup").style.display = "block";
-    document.getElementById("participants").style.display = "none";
-    document.getElementById("winner").textContent = "";
-}
+        let history = document.getElementById("history");
+
+        let historyList = document.getElementById("historyList");
+
+        history.style.display = "block";
+
+        historyList.innerHTML = "";
+
+        winnerHistory.forEach((winner, index) => {
+
+            let li = document.createElement("li");
+
+            let round = document.createElement("span");
+
+            let name = document.createElement("span");
+
+            round.textContent = "Round " + (index + 1);
+
+            round.className = "round";
+
+            name.textContent = winner;
+
+            li.appendChild(round);
+
+            li.appendChild(name);
+
+            historyList.appendChild(li);
+
+        });
+
+    }
+
+
+    // Reset everything
+
+    function resetNames() {
+
+        names = [];
+
+        winnerHistory = [];
+
+        document.getElementById("count").value = "";
+
+        document.getElementById("nameFields").innerHTML = "";
+
+        document.getElementById("nameFields").style.display = "block";
+
+        document.getElementById("setup").style.display = "block";
+
+        document.getElementById("participants").style.display = "none";
+
+        document.getElementById("winner").textContent = "";
+
+        document.getElementById("historyList").innerHTML = "";
+
+        document.getElementById("history").style.display = "none";
+
+    }
 
 </script>
 
 </body>
+
 </html>
