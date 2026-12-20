@@ -183,11 +183,20 @@
             "🎉 Congratulations " + names[randomIndex] + "! 🎉";
     }
 
-    function resetNames() {
+   function resetNames() {
 
-        names = [];
+    names = [];
 
-        document.getElementById("count").value = "";
-        document.getElementById("nameFields").innerHTML = "";
-        document.getElementById("nameFields").style.display = "block";
-        document.getElementById("setup").
+    document.getElementById("count").value = "";
+    document.getElementById("nameFields").innerHTML = "";
+    document.getElementById("nameFields").style.display = "block";
+
+    document.getElementById("setup").style.display = "block";
+    document.getElementById("participants").style.display = "none";
+    document.getElementById("winner").textContent = "";
+}
+
+</script>
+
+</body>
+</html>
